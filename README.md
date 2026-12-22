@@ -12,7 +12,7 @@
 ![PHP](https://img.shields.io/badge/PHP-8.0%2B-777BB4?logo=php&logoColor=white)
 ![WooCommerce](https://img.shields.io/badge/Hope%20Market-WooCommerce-96588A?logo=woocommerce&logoColor=white)
 ![Paystack](https://img.shields.io/badge/Giving-Paystack-0BA4DB)
-![Child theme](https://img.shields.io/badge/Child%20theme-v15.0.0-1f5e3b)
+![Child theme](https://img.shields.io/badge/Child%20theme-v15.0.1-1f5e3b)
 ![Base theme](https://img.shields.io/badge/Base%20theme-v9.7.0-2f4f3a)
 ![WCAG](https://img.shields.io/badge/Accessibility-WCAG%202.1%20AA-2e7d32)
 ![Elementor](https://img.shields.io/badge/Editing-Elementor%20(free)-92003B?logo=elementor&logoColor=white)

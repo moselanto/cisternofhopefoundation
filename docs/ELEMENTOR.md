@@ -1,4 +1,4 @@
-# Elementor editing (theme 15.0.0)
+# Elementor editing (theme 15.0.0, current release 15.0.1)
 
 Every page of cisternofhopefoundation.org can be edited in **Elementor** (the free plugin, no Pro needed), in the same way as the Smile Community Centre site, without changing the design or the way giving, the Hope Market, programmes, stories and security work.
 
