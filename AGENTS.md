@@ -48,3 +48,10 @@ before touching forms, giving, the shop, REST routes, login or headers.
 - Check the homepage, Support Our Work, one programme page and the shop on a phone width.
 - If giving code changed, run a test donation in Paystack test mode.
 - If security headers changed, check https://securityheaders.com and a Paystack checkout on a phone.
+
+
+## Elementor layer (15.0.0)
+
+- After changing anything in `cohf-child/page-templates/` or the template parts used as building blocks, run `python3 scripts/build-elementor-widgets.py` and commit the regenerated `cohf-child/elementor/sections/` and `cohf-child/inc/elementor/registry.php` / `widget-classes.php`.
+- Never hand-edit the generated files. Keep page templates as the single source of the design.
+- See `docs/ELEMENTOR.md`.

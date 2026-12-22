@@ -12,10 +12,10 @@
 ![PHP](https://img.shields.io/badge/PHP-8.0%2B-777BB4?logo=php&logoColor=white)
 ![WooCommerce](https://img.shields.io/badge/Hope%20Market-WooCommerce-96588A?logo=woocommerce&logoColor=white)
 ![Paystack](https://img.shields.io/badge/Giving-Paystack-0BA4DB)
-![Child theme](https://img.shields.io/badge/Child%20theme-v14.15.0-1f5e3b)
+![Child theme](https://img.shields.io/badge/Child%20theme-v15.0.0-1f5e3b)
 ![Base theme](https://img.shields.io/badge/Base%20theme-v9.7.0-2f4f3a)
 ![WCAG](https://img.shields.io/badge/Accessibility-WCAG%202.1%20AA-2e7d32)
-![No page builder](https://img.shields.io/badge/Build-no%20page%20builder%2C%20zero%20external%20requests-111111)
+![Elementor](https://img.shields.io/badge/Editing-Elementor%20(free)-92003B?logo=elementor&logoColor=white)
 ![License](https://img.shields.io/badge/License-GPLv2%2B-blue)
 ![Status](https://img.shields.io/badge/Status-Live-brightgreen)
 
@@ -47,7 +47,7 @@
 
 Cistern of Hope Foundation (COHF) began in 2021 in Uthiru, Nairobi, during the COVID-19 pandemic. What started with food and essential supplies has grown into a wider movement focused on dignity, empowerment, opportunity and lasting change: education and scholarships, menstrual health, women's and youth enterprise, widows' care, counselling and humanitarian support.
 
-This repository holds the two themes that power the live site. No page builder and no premium plugin are required, and the front end makes **zero external font or script requests**.
+This repository holds the two themes that power the live site. Every page is editable in the free **Elementor** plugin (from 15.0.0, see [docs/ELEMENTOR.md](docs/ELEMENTOR.md)); no premium plugin is required, and fonts stay self-hosted.
 
 | Package | Folder | Version | Role |
 | --- | --- | --- | --- |
