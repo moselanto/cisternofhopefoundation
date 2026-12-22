@@ -43,36 +43,8 @@ $support  = cohf_page_url( 'page-templates/page-support.php' );
 	</div>
 </div>
 
-<header>
-	<div class="container nav">
-		<a class="brand" href="<?php echo esc_url( $home ); ?>">
-			<?php
-			$cohf_lockup = has_custom_logo() && cohf_custom_logo_has_wordmark();
-			if ( has_custom_logo() ) {
-				cohf_custom_logo_image();
-			} else {
-				cohf_logo_mark( 40 );
-			}
-			?>
-			<?php if ( $cohf_lockup ) : ?>
-				<span class="brand-mark-mobile" aria-hidden="true"><?php cohf_logo_mark( 40 ); ?></span>
-				<span class="screen-reader-text"><?php echo esc_html( $org['name'] ); ?></span>
-			<?php else : ?>
-				<span><?php echo esc_html( strtoupper( $org['name'] ) ); ?><small><?php echo esc_html( strtoupper( rtrim( $org['motto'], '.' ) ) ); ?></small></span>
-			<?php endif; ?>
-		</a>
-
-		<button class="nav-toggle" type="button" data-nav-toggle
-			aria-expanded="false"
-			aria-controls="cohf-primary-nav"
-			aria-label="<?php esc_attr_e( 'Menu', 'cohf-child' ); ?>">
-			<span class="nav-toggle__bars" aria-hidden="true"></span>
-		</button>
-
-		<?php get_template_part( 'template-parts/site-nav' ); ?>
-
-		<a class="cta" href="<?php echo esc_url( $support ); ?>"><?php esc_html_e( 'Support Our Work', 'cohf-child' ); ?></a>
-
-		<?php if ( function_exists( 'cohf_shop_header_cart' ) ) { cohf_shop_header_cart(); } ?>
-	</div>
-</header>
+<?php
+if ( ! ( function_exists( 'cohf_el_location' ) && cohf_el_location( 'header' ) ) ) {
+	get_template_part( 'template-parts/site-header' );
+}
+?>

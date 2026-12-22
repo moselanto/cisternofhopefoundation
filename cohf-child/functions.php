@@ -10,7 +10,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'COHF_CHILD_VERSION', '14.21.0' );
+define( 'COHF_CHILD_VERSION', '15.0.1' );
 define( 'COHF_CHILD_DIR', get_stylesheet_directory() );
 define( 'COHF_CHILD_URI', get_stylesheet_directory_uri() );
 
@@ -77,6 +77,7 @@ foreach ( array(
 	'home-market',
 	'site-text',
 	'template-tags',
+	'elementor/elementor',
 ) as $cohf_module ) {
 	cohf_require( $cohf_module );
 }

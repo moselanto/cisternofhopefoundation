@@ -147,8 +147,9 @@ function cohf_image_library() {
  * @return string URL, or empty string when the file is absent.
  */
 function cohf_img_url( $key ) {
-	// A photograph chosen in Appearance > Customize > Site photographs wins.
-	$override = (int) get_theme_mod( 'cohf_image_' . str_replace( '-', '_', $key ) );
+	// A photograph chosen in Appearance > Customize > Site photographs wins,
+	// and a photo chosen in an Elementor widget wins over both (15.0.0).
+	$override = (int) apply_filters( 'cohf_image_override', (int) get_theme_mod( 'cohf_image_' . str_replace( '-', '_', $key ) ), $key );
 	if ( $override ) {
 		$src = wp_get_attachment_image_url( $override, 'full' );
 		if ( $src ) {
@@ -202,8 +203,9 @@ function cohf_the_image( $key, $args = array() ) {
 	);
 	$args = array_merge( $defaults, $args );
 
-	// A Customizer override takes precedence over the bundled image.
-	$override = (int) get_theme_mod( 'cohf_image_' . str_replace( '-', '_', $key ) );
+	// A Customizer override takes precedence over the bundled image; a photo
+	// chosen in an Elementor widget takes precedence over both (15.0.0).
+	$override = (int) apply_filters( 'cohf_image_override', (int) get_theme_mod( 'cohf_image_' . str_replace( '-', '_', $key ) ), $key );
 	if ( $override ) {
 		echo wp_get_attachment_image(
 			$override,

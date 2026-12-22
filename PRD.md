@@ -34,4 +34,4 @@ Give Cistern of Hope Foundation (Nairobi, Kenya; founded 2021 in Uthiru) a trust
 
 ## Out of scope
 
-Page builders, premium plugins, storing card data (Paystack handles it), user-generated comments.
+Premium plugins (the free Elementor plugin is supported from 15.0.0 for editing; see docs/ELEMENTOR.md), storing card data (Paystack handles it), user-generated comments.

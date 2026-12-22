@@ -6,7 +6,7 @@ One-page map for anyone (human or AI) picking up the codebase. Full detail: `ARC
 
 | Layer | Technology |
 | --- | --- |
-| CMS | WordPress 6.2+ (PHP 8.0+), classic theme, no page builder |
+| CMS | WordPress 6.2+ (PHP 8.0+), classic theme; every page editable in free Elementor from 15.0.0 (`inc/elementor/`, `docs/ELEMENTOR.md`) |
 | Themes | `cohf/` parent (never active) + `cohf-child/` (the site) |
 | Shop | WooCommerce (the "Hope Market") |
 | Giving | Paystack Inline + server-side initialise/verify + signed webhook |
