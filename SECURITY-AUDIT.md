@@ -205,3 +205,26 @@ Fixed in code:
 Measured on the live site before this release: about 1 second server response on every request and no page-cache header, so every visit rebuilds the page in PHP. Turning on LiteSpeed Cache (the server already runs LiteSpeed) is the largest remaining speed gain and is now safe for giving.
 
 Still open (admin side): Paystack secret key in `wp-config.php`, SPF/DKIM/DMARC, two-factor login for administrators.
+
+## Update 15.2.0 (31 December 2026): login and payments cross-check
+
+Read-only check of WordPress admin and the Paystack dashboard; nothing was changed during the check.
+
+**In place:**
+- Registration closed ("Anyone can register" unticked); new-user role Subscriber. Two users: `justus` and `moses`, both Administrators.
+- Paystack secret key is read from `wp-config.php` (`COHF_PAYSTACK_SECRET_KEY`); the admin field says it is ignored. Live public key (`pk_live_`) set in Foundation -> Giving.
+- Paystack business approved and Live. Live webhook `https://cisternofhopefoundation.org/wp-json/cohf/v1/paystack` matches the site.
+- Two live test gifts (COH-0013 KES 130 M-Pesa, COH-0014 KES 100 card) succeeded and match WordPress by reference, currency and amount.
+- WP File Manager (used for installs) is removed after each install; it is not left on the site.
+- 15.2.0 adds a read-only "Donation details" box on donation records (reference, amount, status, channel, donor, support area, notification flag). The cover-fee option only adds a "Covers payment fee" note to Paystack metadata; the amount is still checked on the server.
+
+**Open (admin side):**
+- Two Factor plugin not installed - both administrators use password-only login.
+- Paystack two-factor authentication disabled on Moses's Paystack profile.
+- Hope Market WooCommerce Paystack gateway still in Test mode (separate from giving).
+- No monthly plan in Paystack; giving form is one-off only.
+- WordPress timezone UTC.
+- Settlement bank account and webhook delivery log not visible to Moses's Paystack role (Developer Support).
+
+Tracked in `docs/NEXT-STEPS.md`.
+

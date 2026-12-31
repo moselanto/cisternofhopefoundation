@@ -1,0 +1,15 @@
+# NEXT-STEPS.md - open items (updated 31 Dec 2026)
+
+Update this file whenever an item is done or a new one appears. Done items move to `docs/WORK-LOG.md`.
+
+| # | Item | Who | Why it matters |
+| --- | --- | --- | --- |
+| 1 | Install and set up the **Two Factor** plugin for both admin accounts (justus, moses). | Moses (with Pastor Justus) | Both accounts are Administrators with password-only login. |
+| 2 | Turn on **two-factor authentication on Paystack** (Profile -> Two-factor Auth) for every Paystack user. | Moses, Pastor Justus | Paystack 2FA is currently disabled for Moses. |
+| 3 | Switch **Hope Market (WooCommerce -> Payments -> Paystack)** from Test mode to Live with the live keys. | Moses | Shop orders are not taking real money while in Test mode. Donations are separate and already live. |
+| 4 | Create a **monthly giving plan** in Paystack and paste its plan code into Foundation -> Giving. | Moses | Without it the form offers one-off gifts only. |
+| 5 | Set **WordPress timezone** to Nairobi (Settings -> General). | Moses | Records currently show UTC times. |
+| 6 | Confirm the **Paystack settlement bank account** (bank name + last four digits). | Pastor Justus (account owner) | Moses's Paystack role cannot view bank or payout settings. |
+| 7 | Check a **webhook delivery** shows HTTP 200 in Paystack after the next real gift. | Moses | Delivery history was not visible during the 31 Dec check. |
+| 8 | Optional: delete the old server backups once 15.2.0 has run cleanly for a while (`cohf-child-backup-14.21.0.zip`, `cohf-child-backup-15.0.1.zip`). | Moses | Each is ~33 MB of disk space. |
+| 9 | Optional: update the handover manual (v1.3) to cover the new Support page, the cover-fee option and the Donation details box. | Moses | Keeps the staff guide in line with the live page. |

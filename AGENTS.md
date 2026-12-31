@@ -12,7 +12,8 @@ before touching forms, giving, the shop, REST routes, login or headers.
 4. `PRD.md` - what the site must do and for whom (do not break any listed feature).
 5. `SECURITY-AUDIT.md` - security controls, findings, open items and history.
 6. `cohf-child/README.md` - staff editing guide and install steps.
-7. `docs/seo-audit/` - SEO baseline, schema ownership rule, crawler policy, keyword map and implementation log. Read before touching `seo*.php`, `schema.php`, `rank-math*.php` or `ai-discovery.php`.
+7. `docs/WORK-LOG.md` and `docs/NEXT-STEPS.md` - everything done so far (newest first) and what is still open.
+8. `docs/seo-audit/` - SEO baseline, schema ownership rule, crawler policy, keyword map and implementation log. Read before touching `seo*.php`, `schema.php`, `rank-math*.php` or `ai-discovery.php`.
 
 ## Layout
 
@@ -38,6 +39,7 @@ before touching forms, giving, the shop, REST routes, login or headers.
 12. **Every `inc/` file loads on every request.** A PHP fatal in any of them takes the site down. CI runs `php -l`; run it locally too.
 13. **Do not remove existing functionality.** If something looks unused, check `PRD.md` and grep for its hook or function name first.
 14. **Record what you did.** Any security change goes into `SECURITY-AUDIT.md`; any new module goes into the module table in `ARCHITECTURE.md` and the `functions.php` load list.
+15. **Standing rule (Moses, 31 Dec 2026): every change is recorded in this repo.** Code releases, WordPress admin settings, plugin installs/removals, Paystack or WooCommerce settings, server backups, checks of live payments and documents sent to the Foundation each get a row in `docs/WORK-LOG.md`, and `docs/NEXT-STEPS.md` is updated, in the same piece of work. Theme releases also get the `ARCHITECTURE.md` changelog row and the README version badge. Never leave a change unrecorded.
 
 ## Release checklist
 
