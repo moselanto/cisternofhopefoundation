@@ -550,3 +550,59 @@ function cohf_donation_column_content( $column, $post_id ) {
 	}
 }
 add_action( 'manage_cohf_donation_posts_custom_column', 'cohf_donation_column_content', 10, 2 );
+
+
+/**
+ * 15.2.0: a read-only "Donation details" box on each donation record, so the
+ * Foundation can see everything Paystack confirmed without opening Paystack.
+ */
+function cohf_donation_details_box() {
+	add_meta_box( 'cohf-donation-details', __( 'Donation details', 'cohf-child' ), 'cohf_donation_details_render', 'cohf_donation', 'normal', 'high' );
+}
+add_action( 'add_meta_boxes', 'cohf_donation_details_box' );
+
+/**
+ * Render the donation details box.
+ *
+ * @param WP_Post $post Donation record.
+ */
+function cohf_donation_details_render( $post ) {
+	$m = function ( $key ) use ( $post ) {
+		return (string) get_post_meta( $post->ID, '_cohf_' . $key, true );
+	};
+	$currency = '' !== $m( 'currency' ) ? $m( 'currency' ) : 'KES';
+	$amount   = (float) $m( 'amount' );
+	$expected = $m( 'amount_expected' );
+	$rows     = array(
+		__( 'Reference', 'cohf-child' )        => $m( 'reference' ),
+		__( 'Amount received', 'cohf-child' )  => $currency . ' ' . number_format_i18n( $amount, 2 ),
+		__( 'Status', 'cohf-child' )           => ucfirst( $m( 'status' ) ),
+		__( 'Paid with', 'cohf-child' )        => ucwords( str_replace( '_', ' ', $m( 'channel' ) ) ),
+		__( 'Paid at', 'cohf-child' )          => $m( 'paid_at' ),
+		__( 'Donor name', 'cohf-child' )       => $m( 'donor_name' ),
+		__( 'Donor email', 'cohf-child' )      => $m( 'donor_email' ),
+		__( 'Donor phone', 'cohf-child' )      => $m( 'donor_phone' ),
+		__( 'Supports', 'cohf-child' )         => $m( 'area' ),
+		__( 'Anonymous', 'cohf-child' )        => '1' === $m( 'anonymous' ) ? __( 'Yes', 'cohf-child' ) : __( 'No', 'cohf-child' ),
+		__( 'Foundation notified', 'cohf-child' ) => '1' === $m( 'notified' ) ? __( 'Yes', 'cohf-child' ) : __( 'No', 'cohf-child' ),
+	);
+	if ( '' !== $expected && abs( (float) $expected - $amount ) > 0.009 ) {
+		echo '<div class="notice notice-warning inline"><p>' . esc_html(
+			sprintf(
+				/* translators: 1: amount the website authorised, 2: amount Paystack took. */
+				__( 'Check this gift: the website authorised %1$s but Paystack reports %2$s.', 'cohf-child' ),
+				$currency . ' ' . number_format_i18n( (float) $expected, 2 ),
+				$currency . ' ' . number_format_i18n( $amount, 2 )
+			)
+		) . '</p></div>';
+	}
+	echo '<table class="widefat striped" style="max-width:720px"><tbody>';
+	foreach ( $rows as $label => $value ) {
+		echo '<tr><th style="width:200px">' . esc_html( $label ) . '</th><td>' . esc_html( '' !== trim( $value ) ? $value : '-' ) . '</td></tr>';
+	}
+	echo '</tbody></table>';
+	$ref = $m( 'reference' );
+	if ( '' !== $ref ) {
+		echo '<p><a class="button" href="' . esc_url( 'https://dashboard.paystack.com/#/search?model=transactions&query=' . rawurlencode( $ref ) ) . '" target="_blank" rel="noopener noreferrer">' . esc_html__( 'Find this payment in Paystack', 'cohf-child' ) . '</a></p>';
+	}
+}

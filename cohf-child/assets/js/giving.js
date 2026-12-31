@@ -22,7 +22,15 @@
   var custom = form.querySelector('#cohf-give-custom');
   var errBox = form.querySelector('.give__error');
   var submit = form.querySelector('.give__submit');
-  var restLabel = submit ? submit.textContent : 'Donate now';
+  var labelEl = submit ? (submit.querySelector('.give__submit-label') || submit) : null;
+  var restLabel = labelEl ? labelEl.textContent.trim() : 'Donate now';
+  var feeBox = form.querySelector('#cohf-give-fee');
+  var feeOut = form.querySelector('.give__fee');
+  var feeRate = feeOut ? parseFloat(feeOut.getAttribute('data-fee-rate')) || 0.03 : 0.03;
+  function money(n) { return 'KES ' + Math.round(n).toLocaleString('en-KE'); }
+  function feeFor(n) { return (feeBox && feeBox.checked && n >= 50) ? Math.max(1, Math.ceil(n * feeRate)) : 0; }
+  function freq() { var f = form.querySelector('input[name="cohf_freq"]:checked'); return f ? f.value : 'once'; }
+  function setLabel(t) { if (labelEl) { labelEl.textContent = t; } }
 
   function presets() {
     return Array.prototype.slice.call(form.querySelectorAll('input[name="cohf_amount"]'));
@@ -49,9 +57,23 @@
     return sel ? parseInt(sel.value, 10) : 0;
   }
 
+  function refresh() {
+    var base = chosenAmount();
+    var ok = !isNaN(base) && base >= 50;
+    var fee = ok ? feeFor(base) : 0;
+    if (feeOut) {
+      if (ok && feeBox && feeBox.checked) { feeOut.textContent = '+ ' + money(fee); feeOut.hidden = false; } else { feeOut.hidden = true; }
+    }
+    var tpl = submit.getAttribute(freq() === 'monthly' ? 'data-label-monthly' : 'data-label-once');
+    restLabel = (ok && tpl) ? tpl.replace('%s', money(base + fee)) : (submit.getAttribute('data-label-default') || restLabel);
+    if (!submit.disabled) { setLabel(restLabel); }
+  }
+  if (submit && !submit.getAttribute('data-label-default')) { submit.setAttribute('data-label-default', restLabel); }
+  form.addEventListener('input', refresh);
+  form.addEventListener('change', refresh);
   function idle() {
     submit.disabled = false;
-    submit.textContent = restLabel;
+    setLabel(restLabel);
   }
 
   function fail(msg) {
@@ -92,7 +114,7 @@
     var anonEl = form.querySelector('#cohf-give-anon');
 
     submit.disabled = true;
-    submit.textContent = 'Preparing secure payment...';
+    setLabel('Preparing secure payment...');
 
     // 14.3.0: always use a fresh nonce so a cached page never blocks a gift.
     var freshNonce = function () {
@@ -108,7 +130,9 @@
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({
         nonce: nonce,
-        amount: amount,
+        amount: amount + feeFor(amount),
+        cover_fee: feeFor(amount) > 0,
+        fee: feeFor(amount),
         name: name,
         email: email,
         phone: val('#cohf-give-phone'),
@@ -131,7 +155,7 @@
         return;
       }
 
-      submit.textContent = 'Opening secure payment...';
+      setLabel('Opening secure payment...');
 
       /*
        * Inline v2, resumed from the access code the server obtained.
@@ -146,4 +170,5 @@
       fail('We could not reach the payment service. Please try again in a moment.');
     });
   });
+  refresh();
 })();

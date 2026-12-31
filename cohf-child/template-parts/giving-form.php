@@ -191,6 +191,10 @@ $cohf_result  = $cohf_show_ty ? cohf_giving_verify( $cohf_ref ) : array();
 			data-nonce-url="<?php echo esc_url( rest_url( 'cohf/v1/giving-nonce' ) ); ?>"
 			novalidate>
 
+			<div class="give__head">
+				<h3 class="give__title"><?php esc_html_e( 'Make a donation', 'cohf-child' ); ?></h3>
+				<span class="give__secure"><svg class="give__lock" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M12 1a5 5 0 0 0-5 5v3H5.5A1.5 1.5 0 0 0 4 10.5v11A1.5 1.5 0 0 0 5.5 23h13a1.5 1.5 0 0 0 1.5-1.5v-11A1.5 1.5 0 0 0 18.5 9H17V6a5 5 0 0 0-5-5Zm-3 8V6a3 3 0 1 1 6 0v3H9Z"/></svg><?php esc_html_e( 'Secure payment', 'cohf-child' ); ?></span>
+			</div>
 			<?php if ( $recur ) : ?>
 				<fieldset class="give__freq">
 					<legend class="screen-reader-text"><?php esc_html_e( 'How often would you like to give?', 'cohf-child' ); ?></legend>
@@ -206,7 +210,6 @@ $cohf_result  = $cohf_show_ty ? cohf_giving_verify( $cohf_ref ) : array();
 			<?php else : ?>
 				<input type="hidden" name="cohf_freq" value="once">
 			<?php endif; ?>
-
 			<fieldset class="give__amounts">
 				<legend class="give__legend"><?php esc_html_e( 'Choose an amount', 'cohf-child' ); ?></legend>
 				<div class="give__amount-grid">
@@ -219,39 +222,15 @@ $cohf_result  = $cohf_show_ty ? cohf_giving_verify( $cohf_ref ) : array();
 					<?php endforeach; ?>
 				</div>
 			</fieldset>
-
-			<div class="give__field">
+			<div class="give__field give__field--custom">
 				<label for="cohf-give-custom"><?php esc_html_e( 'Or enter another amount', 'cohf-child' ); ?></label>
-				<input type="number" id="cohf-give-custom" name="cohf_custom" min="50" step="50"
-					inputmode="numeric"
-					placeholder="<?php esc_attr_e( 'Amount in KES', 'cohf-child' ); ?>">
+				<div class="give__money">
+					<span class="give__money-cur" aria-hidden="true">KES</span>
+					<input type="number" id="cohf-give-custom" name="cohf_custom" min="50" step="1"
+						inputmode="numeric"
+						placeholder="<?php esc_attr_e( 'Any amount from 50', 'cohf-child' ); ?>">
+				</div>
 			</div>
-
-			<fieldset class="give__details">
-				<legend class="give__legend"><?php esc_html_e( 'Your details', 'cohf-child' ); ?></legend>
-
-				<div class="give__row">
-					<div class="give__field">
-						<label for="cohf-give-name"><?php esc_html_e( 'Full name', 'cohf-child' ); ?></label>
-						<input type="text" id="cohf-give-name" name="cohf_name" autocomplete="name" required>
-					</div>
-					<div class="give__field">
-						<label for="cohf-give-email"><?php esc_html_e( 'Email address', 'cohf-child' ); ?></label>
-						<input type="email" id="cohf-give-email" name="cohf_email" autocomplete="email" required>
-					</div>
-				</div>
-
-				<div class="give__field">
-					<label for="cohf-give-phone">
-						<?php esc_html_e( 'Phone number', 'cohf-child' ); ?>
-						<span class="give__optional"><?php esc_html_e( 'for M-Pesa', 'cohf-child' ); ?></span>
-					</label>
-					<input type="tel" id="cohf-give-phone" name="cohf_phone" autocomplete="tel"
-						inputmode="tel"
-						placeholder="<?php esc_attr_e( '07xx xxx xxx', 'cohf-child' ); ?>">
-				</div>
-			</fieldset>
-
 			<div class="give__field">
 				<label for="cohf-give-area"><?php esc_html_e( 'What would you like to support?', 'cohf-child' ); ?></label>
 				<select id="cohf-give-area" name="cohf_area">
@@ -260,36 +239,69 @@ $cohf_result  = $cohf_show_ty ? cohf_giving_verify( $cohf_ref ) : array();
 					<?php endforeach; ?>
 				</select>
 			</div>
-
-			<div class="give__field">
-				<label for="cohf-give-note">
-					<?php esc_html_e( 'Message to the Foundation', 'cohf-child' ); ?>
-					<span class="give__optional"><?php esc_html_e( 'optional', 'cohf-child' ); ?></span>
-				</label>
-				<textarea id="cohf-give-note" name="cohf_note" rows="3"
-					placeholder="<?php esc_attr_e( 'Anything you would like us to know', 'cohf-child' ); ?>"></textarea>
-			</div>
-
-			<label class="give__check" for="cohf-give-anon">
-				<input type="checkbox" id="cohf-give-anon" name="cohf_anonymous" value="1">
-				<span><?php esc_html_e( 'Make my donation anonymous', 'cohf-child' ); ?></span>
+			<fieldset class="give__details">
+				<legend class="give__legend"><?php esc_html_e( 'Your details', 'cohf-child' ); ?></legend>
+				<div class="give__row">
+					<div class="give__field">
+						<label for="cohf-give-name"><?php esc_html_e( 'Full name', 'cohf-child' ); ?></label>
+						<input type="text" id="cohf-give-name" name="cohf_name" autocomplete="name" required>
+					</div>
+					<div class="give__field">
+						<label for="cohf-give-email"><?php esc_html_e( 'Email address', 'cohf-child' ); ?></label>
+						<input type="email" id="cohf-give-email" name="cohf_email" autocomplete="email" inputmode="email" required>
+					</div>
+				</div>
+				<div class="give__field">
+					<label for="cohf-give-phone">
+						<?php esc_html_e( 'Phone number', 'cohf-child' ); ?>
+						<span class="give__optional"><?php esc_html_e( 'optional', 'cohf-child' ); ?></span>
+					</label>
+					<input type="tel" id="cohf-give-phone" name="cohf_phone" autocomplete="tel"
+						inputmode="tel"
+						placeholder="<?php esc_attr_e( '07xx xxx xxx', 'cohf-child' ); ?>">
+				</div>
+			</fieldset>
+			<label class="give__check give__check--fee" for="cohf-give-fee">
+				<input type="checkbox" id="cohf-give-fee" name="cohf_cover_fee" value="1">
+				<span>
+					<?php esc_html_e( 'Add a little to cover payment fees, so all of your gift reaches the work.', 'cohf-child' ); ?>
+					<strong class="give__fee" data-fee-rate="0.03" hidden></strong>
+				</span>
 			</label>
-			<p class="give__check-hint">
-				<?php esc_html_e( 'Your name is kept off any public acknowledgement. The Foundation still records it, because a gift has to be receipted to somebody.', 'cohf-child' ); ?>
-			</p>
-
-			<p class="give__note">
-				<?php esc_html_e( 'Paystack will offer M-Pesa and card on the secure payment step. Card and M-Pesa details are handled entirely by Paystack and never reach this website; your name, email and phone are recorded here so the Foundation can receipt your gift.', 'cohf-child' ); ?>
-			</p>
-
+			<details class="give__more">
+				<summary><?php esc_html_e( 'Add a message or give anonymously', 'cohf-child' ); ?></summary>
+				<div class="give__more-body">
+					<div class="give__field">
+						<label for="cohf-give-note">
+							<?php esc_html_e( 'Message to the Foundation', 'cohf-child' ); ?>
+							<span class="give__optional"><?php esc_html_e( 'optional', 'cohf-child' ); ?></span>
+						</label>
+						<textarea id="cohf-give-note" name="cohf_note" rows="3"
+							placeholder="<?php esc_attr_e( 'Anything you would like us to know', 'cohf-child' ); ?>"></textarea>
+					</div>
+					<label class="give__check" for="cohf-give-anon">
+						<input type="checkbox" id="cohf-give-anon" name="cohf_anonymous" value="1">
+						<span><?php esc_html_e( 'Make my donation anonymous', 'cohf-child' ); ?></span>
+					</label>
+					<p class="give__check-hint">
+						<?php esc_html_e( 'Your name is kept off any public acknowledgement. The Foundation still records it, because a gift has to be receipted to somebody.', 'cohf-child' ); ?>
+					</p>
+				</div>
+			</details>
 			<p class="give__error" role="alert" aria-live="polite" hidden></p>
-
-			<button type="submit" class="btn cta give__submit">
-				<?php esc_html_e( 'Continue to secure giving', 'cohf-child' ); ?>
+			<button type="submit" class="btn cta give__submit"
+				data-label-once="<?php esc_attr_e( 'Give %s now', 'cohf-child' ); ?>"
+				data-label-monthly="<?php esc_attr_e( 'Give %s monthly', 'cohf-child' ); ?>">
+				<svg class="give__lock" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M12 1a5 5 0 0 0-5 5v3H5.5A1.5 1.5 0 0 0 4 10.5v11A1.5 1.5 0 0 0 5.5 23h13a1.5 1.5 0 0 0 1.5-1.5v-11A1.5 1.5 0 0 0 18.5 9H17V6a5 5 0 0 0-5-5Zm-3 8V6a3 3 0 1 1 6 0v3H9Z"/></svg><span class="give__submit-label"><?php esc_html_e( 'Continue to secure giving', 'cohf-child' ); ?></span>
 			</button>
-
+			<div class="give__methods">
+				<span class="give__methods-label"><?php esc_html_e( 'Pay with', 'cohf-child' ); ?></span>
+				<span class="give__method give__method--mpesa">M-PESA</span>
+				<span class="give__method give__method--visa">VISA</span>
+				<span class="give__method give__method--mc"><i aria-hidden="true"></i><i aria-hidden="true"></i>Mastercard</span>
+			</div>
 			<p class="give__trust">
-				<?php esc_html_e( 'Secure payment powered by Paystack. Donations are separate from Hope Market purchases and are receipted separately.', 'cohf-child' ); ?>
+				<?php esc_html_e( 'Secure payment powered by Paystack. Card and M-Pesa details never reach this website. Donations are receipted separately from Hope Market purchases.', 'cohf-child' ); ?>
 			</p>
 		</form>
 

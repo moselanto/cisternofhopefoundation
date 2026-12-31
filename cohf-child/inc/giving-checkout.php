@@ -132,6 +132,9 @@ function cohf_giving_initialize( $request ) {
 	$area   = sanitize_text_field( (string) $request->get_param( 'area' ) );
 	$note   = sanitize_textarea_field( (string) $request->get_param( 'note' ) );
 	$anon   = (bool) $request->get_param( 'anonymous' );
+	// 15.2.0: the donor may add a small amount to cover payment fees. The
+	// total is already in $amount; this only records how much of it was fee.
+	$fee    = $request->get_param( 'cover_fee' ) ? min( absint( $request->get_param( 'fee' ) ), $amount ) : 0;
 
 	if ( $amount < COHF_GIVING_MIN ) {
 		return new WP_REST_Response(
@@ -202,6 +205,11 @@ function cohf_giving_initialize( $request ) {
 					'display_name'  => 'Anonymous',
 					'variable_name' => 'anonymous',
 					'value'         => $anon ? 'yes' : 'no',
+				),
+				array(
+					'display_name'  => 'Covers payment fee',
+					'variable_name' => 'fee_covered',
+					'value'         => $fee > 0 ? 'KES ' . $fee : 'no',
 				),
 				array(
 					'display_name'  => 'Source',

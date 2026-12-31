@@ -98,6 +98,7 @@ class COHF_EW_support_page_banner extends COHF_Elementor_Section_Widget { const 
 class COHF_EW_support_thank_you_your_gift_has_been_received extends COHF_Elementor_Section_Widget { const SECTION = 'support-thank-you-your-gift-has-been-received'; }
 class COHF_EW_support_every_contribution_should_have_a_clear_p extends COHF_Elementor_Section_Widget { const SECTION = 'support-every-contribution-should-have-a-clear-p'; }
 class COHF_EW_support_what_your_support_makes_possible extends COHF_Elementor_Section_Widget { const SECTION = 'support-what-your-support-makes-possible'; }
+class COHF_EW_support_questions_about_giving extends COHF_Elementor_Section_Widget { const SECTION = 'support-questions-about-giving'; }
 class COHF_EW_support_giving_money_is_not_the_only_way_to_help extends COHF_Elementor_Section_Widget { const SECTION = 'support-giving-money-is-not-the-only-way-to-help'; }
 class COHF_EW_support_what_we_owe_anyone_who_gives extends COHF_Elementor_Section_Widget { const SECTION = 'support-what-we-owe-anyone-who-gives'; }
 class COHF_EW_support_call_to_action_band extends COHF_Elementor_Section_Widget { const SECTION = 'support-call-to-action-band'; }
