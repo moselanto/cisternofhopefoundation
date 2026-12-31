@@ -183,8 +183,10 @@
 			close( false );
 		} );
 
-		// One friendly nudge per visit, after 15 seconds, never on quiet pages.
-		if ( teaser && ! store.get( 'cohfChatTeaser' ) && root.getAttribute( 'data-quiet' ) !== '1' ) {
+		// 15.3.1: the 15-second teaser covered page content, so it is off unless
+		// the 'cohf_whatsapp_teaser' filter turns it on (data-teaser="1"). Only the
+		// button shows; the chat opens when a visitor taps it.
+		if ( teaser && root.getAttribute( 'data-teaser' ) === '1' && ! store.get( 'cohfChatTeaser' ) && root.getAttribute( 'data-quiet' ) !== '1' ) {
 			window.setTimeout( function () {
 				var busy = document.documentElement.classList.contains( 'cart-drawer-open' ) || document.querySelector( '.links.is-open' );
 				if ( panel.hidden && ! busy && ! store.get( 'cohfChatTeaser' ) ) { teaser.hidden = false; }

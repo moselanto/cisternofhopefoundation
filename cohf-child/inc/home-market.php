@@ -57,7 +57,9 @@ add_action( 'wp_body_open', function () {
 	if ( is_admin() || ! function_exists( 'cohf_shop_url' ) || '' === cohf_shop_url() ) {
 		return;
 	}
-	if ( function_exists( 'is_woocommerce' ) && ( is_cart() || is_checkout() ) ) {
+	// 15.3.1: not on any Hope Market page (shop, categories, products, cart,
+	// checkout, account), where "Shop now" pointed back at the shop itself.
+	if ( function_exists( 'is_woocommerce' ) && ( is_woocommerce() || is_cart() || is_checkout() || is_account_page() ) ) {
 		return;
 	}
 	printf(

@@ -3731,3 +3731,45 @@ body:has(.links.is-open) .cohf-wa-float {
     margin-top: 16px;
   }
 }
+
+
+/* --------------------------------------------------------------------------
+   38. 15.3.1 balance fixes
+   a) Programmes portfolio: 13 cards left "Widows' Care & Food Support" alone
+      at the left of the last row. The list now wraps as a centred flex row,
+      so any incomplete last row (including after filtering) sits in the
+      middle. Columns match the prototype grid: 3, then 2 under 900px, then 1
+      under 600px; cards in a row keep equal heights.
+   b) Story / news lead: .single-cohf_story .story-copy p (17px) outranked
+      .article__lede, so the lead printed smaller than the body.
+   -------------------------------------------------------------------------- */
+#programme-list.grid {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 18px;
+}
+
+#programme-list.grid > .card {
+  flex: 0 1 calc((100% - 36px) / 3);
+  min-width: 0;
+}
+
+@media (max-width: 900px) {
+  #programme-list.grid > .card {
+    flex-basis: calc((100% - 18px) / 2);
+  }
+}
+
+@media (max-width: 600px) {
+  #programme-list.grid > .card {
+    flex-basis: 100%;
+  }
+}
+
+.article .article__body p.article__lede {
+  font-family: var(--font-display);
+  font-size: clamp(20px, 2.1vw, 24px);
+  line-height: 1.45;
+  color: var(--ink);
+}

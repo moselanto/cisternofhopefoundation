@@ -193,6 +193,7 @@ function cohf_whatsapp_chat() {
 	<div class="cohf-chat" data-cohf-chat
 		data-number="<?php echo esc_attr( $number ); ?>"
 		data-quiet="<?php echo $quiet ? '1' : '0'; ?>"
+		data-teaser="<?php echo apply_filters( 'cohf_whatsapp_teaser', false ) ? '1' : '0'; ?>"
 		<?php if ( $hours ) : ?>
 			data-open-hour="<?php echo esc_attr( $hours['open'] ); ?>"
 			data-close-hour="<?php echo esc_attr( $hours['close'] ); ?>"
