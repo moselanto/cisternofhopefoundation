@@ -38,10 +38,17 @@ while ( have_posts() ) :
 			</div>
 		</section>
 
-		<section>
-			<div class="container story">
-				<?php if ( has_post_thumbnail() ) { the_post_thumbnail( 'large' ); } ?>
-				<div class="story-copy">
+		<section class="article-section">
+			<div class="container article">
+				<?php if ( has_post_thumbnail() ) : ?>
+					<figure class="article__hero">
+						<?php the_post_thumbnail( 'large', array( 'sizes' => '(max-width: 1000px) 100vw, 960px' ) ); ?>
+					</figure>
+				<?php endif; ?>
+				<div class="story-copy article__body">
+					<?php if ( has_excerpt() ) : ?>
+						<p class="article__lede"><?php echo esc_html( get_the_excerpt() ); ?></p>
+					<?php endif; ?>
 					<div class="prose"><?php the_content(); ?></div>
 
 					<?php if ( $reached ) : ?>

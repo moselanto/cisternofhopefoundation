@@ -106,7 +106,7 @@ $acct = cohf_page_url( 'page-templates/page-accountability.php' );
 			printf(
 				/* translators: 1: year, 2: organisation name. */
 				esc_html__( '%1$s %2$s. Together for a lasting change.', 'cohf-child' ),
-				esc_html( html_entity_decode( '&copy;', ENT_QUOTES, 'UTF-8' ) . ' ' . gmdate( 'Y' ) ),
+				esc_html( html_entity_decode( '&copy;', ENT_QUOTES, 'UTF-8' ) . ' ' . wp_date( 'Y' ) ),
 				esc_html( $org['name'] )
 			);
 			?>

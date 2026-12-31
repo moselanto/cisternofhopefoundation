@@ -3590,3 +3590,144 @@ body:has(.links.is-open) .cohf-wa-float {
 @media (max-width: 360px){
   .give__amount-grid{grid-template-columns:repeat(2,minmax(0,1fr)) !important}
 }
+
+
+/* --------------------------------------------------------------------------
+   37. Article layout: impact stories, news, events, reports, resources
+   (15.3.0). The single templates inherited the homepage .story teaser: a
+   photograph in the left column and the whole article in the right. Photos
+   and videos added inside a story then stacked down the narrow right column
+   and left half of the page empty. Articles now read as one centred column:
+   the featured photograph shown whole above the text, the excerpt as a
+   lede, a 720px reading measure, and inline media balanced in that column
+   (consecutive photographs side by side, portrait videos letterboxed).
+   -------------------------------------------------------------------------- */
+.article {
+  max-width: 960px;
+  margin-inline: auto;
+}
+
+.article__hero {
+  margin: 0 0 clamp(28px, 4vw, 48px);
+  display: flex;
+  justify-content: center;
+  background: var(--sage, var(--s));
+  border-radius: var(--r, 22px);
+  overflow: hidden;
+}
+
+.article__hero img {
+  display: block;
+  width: auto;
+  max-width: 100%;
+  height: auto;
+  max-height: min(70vh, 620px);
+  object-fit: contain;
+  border-radius: 0;
+}
+
+.article__body {
+  max-width: 720px;
+  margin-inline: auto;
+}
+
+.article__body .article__lede {
+  font-family: var(--font-display);
+  font-size: clamp(20px, 2.1vw, 24px);
+  line-height: 1.45;
+  color: var(--ink);
+  max-width: none;
+  margin: 0 0 8px;
+  padding-bottom: 24px;
+  border-bottom: 1px solid var(--line);
+}
+
+.article__body .prose {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  column-gap: 16px;
+}
+
+.article__body .prose > * {
+  grid-column: 1 / -1;
+  margin: 20px 0 0;
+}
+
+.article__body .prose > :first-child {
+  margin-top: 0;
+}
+
+.article__body .prose p {
+  color: var(--ink);
+  font-size: 17px;
+  line-height: 1.75;
+  max-width: none;
+}
+
+.article__body .prose > figure {
+  margin-top: 32px;
+}
+
+.article__body .prose > figure + :not(figure) {
+  margin-top: 32px;
+}
+
+.article__body .prose img {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 560px;
+  object-fit: cover;
+  object-position: 50% 30%;
+  border-radius: 16px;
+  background: var(--sage, var(--s));
+}
+
+/* Two or more photographs in a row sit side by side as a matched pair. */
+.article__body .prose > .wp-block-image:has(+ .wp-block-image),
+.article__body .prose > .wp-block-image + .wp-block-image {
+  grid-column: auto;
+}
+
+.article__body .prose > .wp-block-image:has(+ .wp-block-image) img,
+.article__body .prose > .wp-block-image + .wp-block-image img {
+  aspect-ratio: 4 / 5;
+  max-height: none;
+}
+
+.article__body .prose video {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: min(75vh, 640px);
+  object-fit: contain;
+  background: #0f2a21;
+  border-radius: 16px;
+}
+
+.article__body .prose figcaption {
+  margin-top: 8px;
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--muted);
+  text-align: center;
+}
+
+.article__body > .buttons,
+.article__body > .facts {
+  margin-top: 32px;
+}
+
+@media (max-width: 600px) {
+  .article__hero {
+    border-radius: 16px;
+  }
+
+  .article__body .prose {
+    display: block;
+  }
+
+  .article__body .prose > .wp-block-image + .wp-block-image {
+    margin-top: 16px;
+  }
+}
