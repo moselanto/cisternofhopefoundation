@@ -406,7 +406,7 @@ function cohf_leadership_seed() {
 			'photo' => 'leader-claire-auma',
 			'role'  => __( 'Co-Founder', 'cohf-child' ),
 			'group' => 'executive',
-			'bio'   => '',
+			'bio'   => __( 'Claire Auma is the Co-Founder of Cistern of Hope Foundation, driven by a passion for community empowerment and improving the lives of vulnerable children, women, youth and families. She is committed to advancing the Foundation\'s mission of promoting dignity, opportunity, self-reliance and sustainable community development. Through her dedication and contribution, she supports the vision of building stronger, empowered communities and creating lasting change.', 'cohf-child' ),
 		),
 		array(
 			'name'  => 'Henry Onzere',
@@ -414,6 +414,20 @@ function cohf_leadership_seed() {
 			'role'  => __( 'Chairperson', 'cohf-child' ),
 			'group' => 'board',
 			'bio'   => __( 'Provides strategic governance and oversight to the Foundation, supporting accountability, responsible decision-making and alignment with the Foundation\'s mission, values and long-term direction.', 'cohf-child' ),
+		),
+		array(
+			'name'  => 'Margret Gacheri',
+			'photo' => 'leader-margret-gacheri',
+			'role'  => __( 'Board Secretary', 'cohf-child' ),
+			'group' => 'board',
+			'bio'   => __( 'Oversees Board administration, meeting coordination, official documentation and records management. Ensures effective communication, proper documentation of Board resolutions, and supports strong governance, accountability and institutional compliance within the Foundation.', 'cohf-child' ),
+		),
+		array(
+			'name'  => 'Christabel Khavere',
+			'photo' => 'leader-christabel-khavere',
+			'role'  => __( 'Board Treasurer', 'cohf-child' ),
+			'group' => 'board',
+			'bio'   => __( 'Oversees the Foundation\'s financial governance, accountability and transparency. Provides oversight of financial records, budgets, expenditure and financial reporting, ensuring responsible stewardship and proper management of the Foundation\'s resources in line with its policies and objectives.', 'cohf-child' ),
 		),
 		array(
 			'name'  => 'Victor Luhambo',

@@ -134,6 +134,8 @@ function cohf_image_library() {
 		'leader-henry-onzere' => array( 'file' => 'leader-henry-onzere.jpg', 'alt' => __( 'Henry Onzere, Chairperson of the Board of Directors.', 'cohf-child' ) ),
 		'leader-victor-luhambo' => array( 'file' => 'leader-victor-luhambo.jpg', 'alt' => __( 'Victor Luhambo, Operations Manager.', 'cohf-child' ) ),
 		'leader-kevin-bosire' => array( 'file' => 'leader-kevin-bosire.jpg', 'alt' => __( 'Kevin Oendo Bosire, Communications, Media and Field Documentation Officer.', 'cohf-child' ) ),
+		'leader-margret-gacheri' => array( 'file' => 'leader-margret-gacheri.jpg', 'alt' => __( 'Margret Gacheri, Board Secretary.', 'cohf-child' ) ),
+		'leader-christabel-khavere' => array( 'file' => 'leader-christabel-khavere.jpg', 'alt' => __( 'Christabel Khavere, Board Treasurer.', 'cohf-child' ) ),
 		'leader-moses-njeru' => array( 'file' => 'leader-moses-njeru.jpg', 'alt' => __( 'Moses Munyi Njeru, Digital Communications and Website Manager.', 'cohf-child' ) ),
 		'leader-christabel-sagali' => array( 'file' => 'leader-christabel-sagali.jpg', 'alt' => __( 'Christabel Sagali, Community Engagement and Partnerships Manager.', 'cohf-child' ) ),
 		'leader-claire-auma' => array( 'file' => 'leader-claire-auma.jpg', 'alt' => __( 'Claire Auma, member of the leadership and governance team.', 'cohf-child' ) ),
