@@ -3773,3 +3773,7 @@ body:has(.links.is-open) .cohf-wa-float {
   line-height: 1.45;
   color: var(--ink);
 }
+
+/* 15.3.2: registration number in the footer line */
+.copyright__reg{white-space:nowrap;opacity:.85}
+.copyright__reg::before{content:"\00B7";margin:0 .45em}

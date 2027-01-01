@@ -109,6 +109,12 @@ $acct = cohf_page_url( 'page-templates/page-accountability.php' );
 				esc_html( html_entity_decode( '&copy;', ENT_QUOTES, 'UTF-8' ) . ' ' . wp_date( 'Y' ) ),
 				esc_html( $org['name'] )
 			);
+			if ( ! empty( $org['reg_no'] ) ) {
+				echo ' <span class="copyright__reg">';
+				/* translators: %s: registration certificate number. */
+				printf( esc_html__( 'Reg. No. %s', 'cohf-child' ), esc_html( $org['reg_no'] ) );
+				echo '</span>';
+			}
 			?>
 		</p>
 	</div>

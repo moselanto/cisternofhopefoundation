@@ -88,6 +88,7 @@ function cohf_org_defaults() {
 		'founded'      => '2021',
 		'origin'       => 'Uthiru, Nairobi',
 		'registered'   => '2025',
+		'reg_no'       => 'SOCF-JRSWAJV', // Registration certificate number, confirmed by the Foundation 1 Jan 2027.
 		'constitution' => '21 June 2024',
 		'country'      => 'Kenya',
 		'address'      => 'P.O. Box 23524–00625, Nairobi, Kenya',
