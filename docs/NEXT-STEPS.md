@@ -13,3 +13,4 @@ Update this file whenever an item is done or a new one appears. Done items move 
 | 7 | Check a **webhook delivery** shows HTTP 200 in Paystack after the next real gift. | Moses | Delivery history was not visible during the 31 Dec check. |
 | 8 | Optional: delete the old server backups once 15.2.0 has run cleanly for a while (`cohf-child-backup-14.21.0.zip`, `cohf-child-backup-15.0.1.zip`). | Moses | Each is ~33 MB of disk space. |
 | 9 | Optional: update the handover manual (v1.3) to cover the new Support page, the cover-fee option and the Donation details box. | Moses | Keeps the staff guide in line with the live page. |
+| 10 | Board Treasurer: keep "Christabel Khavere – Board Treasurer" (Board) and "Christabel Sagali" (Management) exactly as they are for now. The Foundation is still choosing who will take the Board role; update the website Leadership entry and the profile once they confirm. | Waiting on the Foundation |
