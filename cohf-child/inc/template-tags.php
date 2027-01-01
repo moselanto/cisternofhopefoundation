@@ -430,11 +430,18 @@ function cohf_leadership_seed() {
 			'bio'   => __( 'Supports the Foundation\'s financial and administrative functions, including budgeting, financial record-keeping, administrative coordination and strengthening accountability in the use of organisational resources.', 'cohf-child' ),
 		),
 		array(
-			'name'  => 'Kevin Bosire',
+			'name'  => 'Kevin Oendo Bosire',
 			'photo' => 'leader-kevin-bosire',
-			'role'  => __( 'Communications, Media & Digital Engagement Manager', 'cohf-child' ),
+			'role'  => __( 'Communications, Media & Field Documentation Officer', 'cohf-child' ),
 			'group' => 'management',
-			'bio'   => __( 'Leads communications, storytelling, media engagement and digital visibility, helping document the Foundation\'s work and communicate its impact to communities, partners, donors and the wider public.', 'cohf-child' ),
+			'bio'   => __( 'Responsible for field-level communication, storytelling and documentation of the Foundation\'s programmes and community impact. Coordinates visits to project sites, engages beneficiaries and community stakeholders, conducts interviews, and captures photographs and videos that highlight the Foundation\'s work. Ensures that authentic beneficiary experiences, programme activities, achievements and challenges are properly documented to support institutional communication, donor reporting, advocacy and public awareness.', 'cohf-child' ),
+		),
+		array(
+			'name'  => 'Moses Munyi Njeru',
+			'photo' => 'leader-moses-njeru',
+			'role'  => __( 'Digital Communications & Website Manager', 'cohf-child' ),
+			'group' => 'management',
+			'bio'   => __( 'Responsible for the development, management and continuous improvement of the Foundation\'s website and digital communication platforms. Oversees website content, digital updates, online visibility and the presentation of institutional information, programme activities, success stories and impact reports. Ensures that the Foundation maintains a professional, accessible and up-to-date digital presence that strengthens public engagement, promotes transparency and accountability, and enhances communication with donors, partners and other stakeholders.', 'cohf-child' ),
 		),
 		array(
 			'name'  => 'Christabel Sagali',
