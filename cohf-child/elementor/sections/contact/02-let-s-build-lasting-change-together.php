@@ -23,6 +23,7 @@ defined( 'ABSPATH' ) || exit;
 					array( 'mailto:' . $org['email'], __( 'Email', 'cohf-child' ), $org['email'], '<rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/>', '' ),
 					array( 'https://www.google.com/maps/search/?api=1&query=' . rawurlencode( 'Deliverance Church Kabete N Market' ), __( 'Visit our office', 'cohf-child' ), __( 'Kabete, behind N Market (Deliverance Church Kabete N Market). Get directions', 'cohf-child' ), '<path d="M3 21h18"/><path d="M5 21V8l7-5 7 5v13"/><path d="M10 21v-6h4v6"/>', 'map' ),
 					array( '', __( 'Postal address', 'cohf-child' ), $org['address'], '<path d="M4 7h16v12H4z"/><path d="M4 7l8 6 8-6"/>', '' ),
+					array( '', __( 'Registration No.', 'cohf-child' ), ! empty( $org['reg_no'] ) ? $org['reg_no'] : '', '<rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/>', '' ),
 					array( '', __( 'Where we work', 'cohf-child' ), __( 'Uthiru, Nairobi, and communities across Kenya.', 'cohf-child' ), '<path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.5"/>', '' ),
 				);
 				?>
